@@ -195,7 +195,24 @@ export const OrderTrackingModal: React.FC = () => {
 
                           <div className="space-y-2">
                             <span className="font-bold text-foreground/80 block">Payment Method</span>
-                            <span className="font-body text-muted-foreground block">{order.paymentMethod}</span>
+                            <span className="font-body text-muted-foreground block text-xs">{order.paymentMethod}</span>
+                            {order.paymentProof && (
+                              <div className="mt-3">
+                                <span className="font-bold text-foreground/80 block mb-1 text-[11px]">Payment Screenshot</span>
+                                <a
+                                  href={order.paymentProof}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-block relative group border border-border/60 rounded-lg overflow-hidden bg-muted/30 cursor-zoom-in"
+                                >
+                                  <img
+                                    src={order.paymentProof}
+                                    alt="Payment proof receipt"
+                                    className="h-12 w-20 object-cover group-hover:scale-105 transition-transform"
+                                  />
+                                </a>
+                              </div>
+                            )}
                           </div>
                         </div>
 

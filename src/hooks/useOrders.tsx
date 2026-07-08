@@ -25,6 +25,7 @@ export interface Order {
   shippingDetails: ShippingDetails;
   paymentMethod: string;
   timestamp: number;
+  paymentProof?: string;
 }
 
 export type OrderStatus = "Placed" | "Processing" | "Dispatched" | "Out for Delivery" | "Delivered";
@@ -37,7 +38,8 @@ interface OrdersContextType {
     items: OrderItem[],
     shippingDetails: ShippingDetails,
     paymentMethod: string,
-    subtotal: number
+    subtotal: number,
+    paymentProof?: string
   ) => Promise<string>;
   getOrderStatus: (order: Order) => { status: OrderStatus; progressPercent: number };
 }
@@ -67,7 +69,8 @@ export const OrdersProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     items: OrderItem[],
     shippingDetails: ShippingDetails,
     paymentMethod: string,
-    subtotal: number
+    subtotal: number,
+    paymentProof?: string
   ): Promise<string> => {
     // Simulate API delay
     await new Promise((resolve) => setTimeout(resolve, 1000));
@@ -91,6 +94,7 @@ export const OrdersProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       shippingDetails,
       paymentMethod,
       timestamp: Date.now(),
+      paymentProof,
     };
 
     const updatedOrders = [newOrder, ...orders];
