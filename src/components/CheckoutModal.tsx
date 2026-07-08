@@ -31,6 +31,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { toast } from "sonner";
 import { QRCodeSVG } from "qrcode.react";
+import phonePeQR from "@/assets/phonepe-qr.jpg";
 
 interface RazorpayInstance {
   open: () => void;
@@ -531,21 +532,25 @@ export const CheckoutModal: React.FC = () => {
               {paymentMethod !== "cod" && (
                 <div className="border border-border/60 rounded-xl p-4 bg-card space-y-4 shadow-inner">
                   <div className="flex flex-col sm:flex-row items-center gap-4">
-                    <div className="p-2 bg-white border border-border rounded-lg shadow-sm">
-                      <QRCodeSVG
-                        value={`upi://pay?pa=thegraduates@okaxis&pn=The Graduates Dry Fruits Store&am=${cartSubtotal}&cu=INR`}
-                        size={110}
+                    <div className="p-1 bg-white border border-border rounded-lg shadow-sm w-28 h-40 overflow-hidden flex items-center justify-center">
+                      <img
+                        src={phonePeQR}
+                        alt="PhonePe QR Code accepted here"
+                        className="w-full h-full object-cover rounded"
                       />
                     </div>
                     <div className="text-xs space-y-1.5 flex-1">
                       <div className="flex items-center gap-1.5 text-primary font-bold">
-                        <QrCode size={14} /> Scan to Pay Directly
+                        <QrCode size={14} /> Official PhonePe QR
                       </div>
                       <p className="text-muted-foreground leading-snug">
-                        If Razorpay payment popup does not launch or fails, simply scan this QR code with GPay, PhonePe, or Paytm.
+                        If Razorpay payment fails, scan this QR code directly using PhonePe, GPay, or any UPI app.
                       </p>
-                      <div className="font-mono text-[10px] bg-muted/60 p-1.5 rounded border border-border/40 text-foreground break-all">
-                        UPI ID: <span className="font-bold">thegraduates@okaxis</span>
+                      <div className="space-y-1 font-sans text-[11px] text-foreground">
+                        <div>Merchant: <span className="font-bold">BHAVIRI GANESH</span></div>
+                        <div className="font-mono text-[9px] bg-muted/60 p-1.5 rounded border border-border/40 text-foreground break-all">
+                          UPI ID: <span className="font-bold">8500293145@ybl</span>
+                        </div>
                       </div>
                     </div>
                   </div>
