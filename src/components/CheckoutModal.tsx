@@ -532,11 +532,11 @@ export const CheckoutModal: React.FC = () => {
               {paymentMethod !== "cod" && (
                 <div className="border border-border/60 rounded-xl p-4 bg-card space-y-4 shadow-inner">
                   <div className="flex flex-col sm:flex-row items-center gap-4">
-                    <div className="p-1 bg-white border border-border rounded-lg shadow-sm w-28 h-40 overflow-hidden flex items-center justify-center">
+                    <div className="p-1.5 bg-white border border-border rounded-lg shadow-sm w-32 h-32 flex items-center justify-center">
                       <img
                         src={phonePeQR}
                         alt="PhonePe QR Code accepted here"
-                        className="w-full h-full object-cover rounded"
+                        className="w-full h-full object-contain rounded"
                       />
                     </div>
                     <div className="text-xs space-y-1.5 flex-1">
