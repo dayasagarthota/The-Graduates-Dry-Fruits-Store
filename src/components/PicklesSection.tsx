@@ -1,47 +1,11 @@
 import ProductCard from "./ProductCard";
-import avakayaPickle from "@/assets/avakaya_pickle.png";
-import tomatoPickle from "@/assets/tomato_pickle.png";
-import garlicPickle from "@/assets/garlic_pickle.png";
-import redChilliPickle from "@/assets/red_chilli.png";
-import lemonPickle from "@/assets/lemon_pickle.png";
-import gonguraPickle from "@/assets/gongura.jpg";
+import { pickleItems, ProductItem } from "@/lib/products";
 
+interface PicklesSectionProps {
+  onProductClick: (product: ProductItem) => void;
+}
 
-const pickleItems = [
-  {
-    name: "Avakaya (Mango) Pickle",
-    price: "₹180 / 250g",
-    image: avakayaPickle,
-  },
-  {
-    name: "Tomato Pickle",
-    price: "₹150 / 250g",
-    image: tomatoPickle,
-  },
-  {
-    name: "Garlic Pickle",
-    price: "₹200 / 250g",
-    image: garlicPickle,
-  },
-  {
-    name: "Red Chilli Pickle (Pandu Mirchi)",
-    price: "₹180 / 250g",
-    image: redChilliPickle,
-  },
-  {
-    name: "Lemon Pickle",
-    price: "₹140 / 250g",
-    image: lemonPickle,
-  },
-  {
-    name: "Gongura Pickle",
-    price: "₹160 / 250g",
-    image: gonguraPickle,
-  },
-];
-
-
-const PicklesSection = () => {
+const PicklesSection = ({ onProductClick }: PicklesSectionProps) => {
   return (
     <section id="pickles" className="py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-8">
@@ -61,6 +25,7 @@ const PicklesSection = () => {
               name={item.name}
               price={item.price}
               delay={index}
+              onClick={() => onProductClick(item)}
             />
           ))}
         </div>

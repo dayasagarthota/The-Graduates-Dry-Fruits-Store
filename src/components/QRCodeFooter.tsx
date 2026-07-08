@@ -48,7 +48,7 @@ const QRCodeFooter = () => {
 
         <div className="border-t border-primary-foreground/10 mt-12 pt-8 flex justify-center">
           <div className="gradient-gold text-[#1e1a15] px-8 py-3 rounded-full font-display text-lg md:text-xl font-bold tracking-wide shadow-xl hover:scale-105 transition-all duration-300">
-            This Website Developed by Mr. Marshall
+            This Website Was Developed by Mr. Marshall
           </div>
         </div>
       </div>

@@ -1,30 +1,39 @@
+import { Eye } from "lucide-react";
+
 interface ProductCardProps {
   image: string;
   name: string;
   price?: string;
   delay?: number;
+  onClick?: () => void;
 }
 
-const ProductCard = ({ image, name, price, delay = 0 }: ProductCardProps) => {
+const ProductCard = ({ image, name, price, delay = 0, onClick }: ProductCardProps) => {
   return (
     <div
-      className="glass-card opacity-0 animate-fade-up group"
+      className="glass-card opacity-0 animate-fade-up group cursor-pointer relative overflow-hidden"
       style={{ animationDelay: `${delay * 0.1}s` }}
+      onClick={onClick}
     >
-      <div className="product-image-wrapper aspect-square">
+      <div className="product-image-wrapper aspect-square relative">
         <img
           src={image}
           alt={name}
           className="w-full h-full object-cover"
           loading="lazy"
         />
+        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+          <span className="bg-primary/90 text-primary-foreground p-2 rounded-full shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+            <Eye size={16} />
+          </span>
+        </div>
       </div>
       <div className="p-4 md:p-5">
-        <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
+        <h3 className="font-display text-sm md:text-base font-semibold text-foreground group-hover:text-primary transition-colors duration-300 truncate">
           {name}
         </h3>
         {price && (
-          <p className="mt-1 font-body text-sm font-medium text-gradient-gold">
+          <p className="mt-1 font-body text-xs md:text-sm font-medium text-gradient-gold">
             {price}
           </p>
         )}

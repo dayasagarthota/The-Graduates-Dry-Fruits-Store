@@ -1,37 +1,11 @@
 import ProductCard from "./ProductCard";
+import { fitBowlItems, ProductItem } from "@/lib/products";
 
-const fitBowlItems = [
-  {
-    name: "Apple Slices",
-    image: "https://plus.unsplash.com/premium_photo-1724849289030-421020ee0e6f?w=400&h=400&fit=crop",
-  },
-  {
-    name: "Kiwi Chunks",
-    image: "https://images.unsplash.com/photo-1669144454748-3da6e223c386?w=400&h=400&fit=crop",
-  },
-  {
-    name: "Sprouts",
-    image: "https://images.unsplash.com/photo-1600190909161-44abaa7d45f8?w=400&h=400&fit=crop",
-  },
-  {
-    name: "Boiled Chana",
-    image: "https://plus.unsplash.com/premium_photo-1674025749234-9f75ffe9a8ef?w=400&h=400&fit=crop",
-  },
-  {
-    name: "Watermelon Cubes",
-    image: "https://images.unsplash.com/photo-1587921142635-459150da9f29?w=400&h=400&fit=crop",
-  },
-  {
-    name: "Pineapple Chunks",
-    image: "https://plus.unsplash.com/premium_photo-1675237625806-d6258a9bb40e?w=400&h=400&fit=crop",
-  },
-  {
-    name: "Dragon Fruit Slices",
-    image: "https://images.unsplash.com/photo-1676630034199-ae499d5c4c1c?w=400&h=400&fit=crop",
-  },
-];
+interface FitBowlSectionProps {
+  onProductClick: (product: ProductItem) => void;
+}
 
-const FitBowlSection = () => {
+const FitBowlSection = ({ onProductClick }: FitBowlSectionProps) => {
   return (
     <section id="fitbowl" className="py-16 md:py-24 gradient-warm-bg">
       <div className="container mx-auto px-4 md:px-8">
@@ -51,6 +25,7 @@ const FitBowlSection = () => {
               image={item.image}
               name={item.name}
               delay={index}
+              onClick={() => onProductClick(item)}
             />
           ))}
         </div>

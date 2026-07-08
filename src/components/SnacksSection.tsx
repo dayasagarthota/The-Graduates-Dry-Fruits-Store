@@ -1,106 +1,11 @@
 import ProductCard from "./ProductCard";
-import chegodilu from "@/assets/chegodilu.png";
-import senagaVundalu from "@/assets/senaga_vundalu.png";
-import sakinalu from "@/assets/sakinalu.png";
-import jantikalu from "@/assets/jantikalu.png";
-import murukulu from "@/assets/murukulu.png";
-import karappusa from "@/assets/karappusa.png";
-import chekkalu from "@/assets/chekkalu.png";
-import palliVundalu from "@/assets/palli_vundalu.jpg";
-import nuvvulaVundalu from "@/assets/nuvvula_vundalu.jpg";
-import atukulaVundalu from "@/assets/atukula_vundalu.jpg";
-import kajjikayalu from "@/assets/kajjikayalu.jpg";
-import gavvalu from "@/assets/gavvalu.jpg";
-import diamondCuts from "@/assets/diamond_cuts.jpg";
-import minapaGarelu from "@/assets/minapa_garelu.jpg";
-import alasandaVada from "@/assets/alasanda_vada.jpg";
-import masalaVada from "@/assets/masala_vada.jpg";
+import { snackItems, ProductItem } from "@/lib/products";
 
-const snackItems = [
-  {
-    name: "Chegodilu",
-    price: "₹90 / 250g",
-    image: chegodilu,
-  },
-  {
-    name: "Senaga Vundalu",
-    price: "₹100 / 250g",
-    image: senagaVundalu,
-  },
-  {
-    name: "Sakinalu",
-    price: "₹110 / 250g",
-    image: sakinalu,
-  },
-  {
-    name: "Jantikalu",
-    price: "₹90 / 250g",
-    image: jantikalu,
-  },
-  {
-    name: "Murukulu",
-    price: "₹95 / 250g",
-    image: murukulu,
-  },
-  {
-    name: "Karappusa",
-    price: "₹85 / 250g",
-    image: karappusa,
-  },
-  {
-    name: "Chekkalu",
-    price: "₹95 / 250g",
-    image: chekkalu,
-  },
-  {
-    name: "Palli Vundalu",
-    price: "₹90 / 250g",
-    image: palliVundalu,
-  },
-  {
-    name: "Nuvvula Vundalu",
-    price: "₹100 / 250g",
-    image: nuvvulaVundalu,
-  },
-  {
-    name: "Atukula Vundalu",
-    price: "₹85 / 250g",
-    image: atukulaVundalu,
-  },
-  {
-    name: "Kajjikayalu",
-    price: "₹120 / 250g",
-    image: kajjikayalu,
-  },
-  {
-    name: "Gavvalu",
-    price: "₹100 / 250g",
-    image: gavvalu,
-  },
-  {
-    name: "Diamond Cuts",
-    price: "₹80 / 250g",
-    image: diamondCuts,
-  },
-  {
-    name: "Minapa Garelu",
-    price: "₹60 / 4 pcs",
-    image: minapaGarelu,
-  },
-  {
-    name: "Alasanda Vada",
-    price: "₹60 / 4 pcs",
-    image: alasandaVada,
-  },
-  {
-    name: "Masala Vada",
-    price: "₹50 / 4 pcs",
-    image: masalaVada,
-  },
-];
+interface SnacksSectionProps {
+  onProductClick: (product: ProductItem) => void;
+}
 
-
-const SnacksSection = () => {
+const SnacksSection = ({ onProductClick }: SnacksSectionProps) => {
   return (
     <section id="snacks" className="py-16 md:py-24 gradient-warm-bg">
       <div className="container mx-auto px-4 md:px-8">
@@ -120,6 +25,7 @@ const SnacksSection = () => {
               name={item.name}
               price={item.price}
               delay={index}
+              onClick={() => onProductClick(item)}
             />
           ))}
         </div>
