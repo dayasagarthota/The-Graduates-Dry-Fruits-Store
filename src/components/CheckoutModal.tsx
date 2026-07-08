@@ -272,7 +272,7 @@ export const CheckoutModal: React.FC = () => {
 
   return (
     <Dialog open={isCheckoutOpen} onOpenChange={setIsCheckoutOpen}>
-      <DialogContent className="sm:max-w-[550px] p-0 overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
+      <DialogContent className="w-[95vw] sm:max-w-[550px] p-0 overflow-y-auto max-h-[90vh] rounded-2xl border border-border bg-card shadow-2xl">
         
         {/* Step Indicator */}
         {step !== "success" && (

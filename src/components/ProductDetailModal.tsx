@@ -109,7 +109,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-[550px] p-0 overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
+      <DialogContent className="w-[95vw] sm:max-w-[550px] p-0 overflow-y-auto max-h-[90vh] md:max-h-[85vh] rounded-2xl border border-border bg-card shadow-2xl">
         <div className="grid grid-cols-1 md:grid-cols-2">
           {/* Image Area */}
           <div className="relative h-64 md:h-full min-h-[260px] bg-muted">

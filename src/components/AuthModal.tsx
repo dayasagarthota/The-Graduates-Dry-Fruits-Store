@@ -62,7 +62,7 @@ export const AuthModal: React.FC = () => {
 
   return (
     <Dialog open={isAuthModalOpen} onOpenChange={(open) => !open && closeAuthModal()}>
-      <DialogContent className="sm:max-w-[425px] overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-2xl backdrop-blur-2xl">
+      <DialogContent className="w-[95vw] sm:max-w-[425px] overflow-y-auto max-h-[90vh] rounded-2xl border border-border bg-card p-6 shadow-2xl backdrop-blur-2xl">
         <DialogHeader className="pb-4">
           <DialogTitle className="font-display text-2xl font-bold text-gradient-gold text-center">
             Welcome to Graduates Dry Fruits

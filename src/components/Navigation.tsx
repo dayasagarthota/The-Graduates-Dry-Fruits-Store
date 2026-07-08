@@ -51,7 +51,7 @@ const Navigation = ({ searchQuery, setSearchQuery }: NavigationProps) => {
           </div>
 
           {/* Search Bar Input (Centered) */}
-          <div className="flex-1 max-w-sm sm:max-w-md mx-3 sm:mx-6 relative">
+          <div className="flex-1 min-w-0 max-w-sm sm:max-w-md mx-2 sm:mx-4 relative">
             <Search className={`absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 ${
               scrolled ? "text-muted-foreground" : "text-white/60"
             }`} />

@@ -57,7 +57,7 @@ export const OrderTrackingModal: React.FC = () => {
 
   return (
     <Dialog open={isTrackingOpen} onOpenChange={setIsTrackingOpen}>
-      <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden rounded-2xl border border-border bg-card shadow-2xl flex flex-col max-h-[85vh]">
+      <DialogContent className="w-[95vw] sm:max-w-[600px] p-0 overflow-hidden rounded-2xl border border-border bg-card shadow-2xl flex flex-col max-h-[85vh]">
         <DialogHeader className="p-6 pb-4 border-b border-border/50">
           <DialogTitle className="font-display text-xl font-bold text-foreground flex items-center gap-2">
             <Package className="h-5.5 w-5.5 text-primary" /> Track Your Orders
