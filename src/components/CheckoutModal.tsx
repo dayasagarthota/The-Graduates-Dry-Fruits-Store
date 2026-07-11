@@ -528,32 +528,92 @@ export const CheckoutModal: React.FC = () => {
                 )}
               </div>
 
-              {/* UPI Direct QR Code scan and pay fallback (Only for online methods) */}
+              {/* Contextual payment instruction guides & offline fallbacks */}
               {paymentMethod !== "cod" && (
                 <div className="border border-border/60 rounded-xl p-4 bg-card space-y-4 shadow-inner">
-                  <div className="flex flex-col sm:flex-row items-center gap-4">
-                    <div className="p-1.5 bg-white border border-border rounded-lg shadow-sm w-32 h-32 flex items-center justify-center">
-                      <img
-                        src={phonePeQR}
-                        alt="PhonePe QR Code accepted here"
-                        className="w-full h-full object-contain rounded"
-                      />
-                    </div>
-                    <div className="text-xs space-y-1.5 flex-1">
-                      <div className="flex items-center gap-1.5 text-primary font-bold">
-                        <QrCode size={14} /> Official PhonePe QR
+                  
+                  {/* UPI QR Display */}
+                  {paymentMethod === "upi" && (
+                    <div className="flex flex-col sm:flex-row items-center gap-4">
+                      <div className="p-1.5 bg-white border border-border rounded-lg shadow-sm w-32 h-32 flex items-center justify-center flex-shrink-0">
+                        <img
+                          src={phonePeQR}
+                          alt="PhonePe QR Code accepted here"
+                          className="w-full h-full object-contain rounded"
+                        />
                       </div>
-                      <p className="text-muted-foreground leading-snug">
-                        If Razorpay payment fails, scan this QR code directly using PhonePe, GPay, or any UPI app.
-                      </p>
-                      <div className="space-y-1 font-sans text-[11px] text-foreground">
-                        <div>Merchant: <span className="font-bold">BHAVIRI GANESH</span></div>
-                        <div className="font-mono text-[9px] bg-muted/60 p-1.5 rounded border border-border/40 text-foreground break-all">
-                          UPI ID: <span className="font-bold">8500293145@ybl</span>
+                      <div className="text-xs space-y-1.5 flex-1">
+                        <div className="flex items-center gap-1.5 text-primary font-bold">
+                          <QrCode size={14} /> Official PhonePe QR
+                        </div>
+                        <p className="text-muted-foreground leading-snug">
+                          If Razorpay payment fails, scan this QR code directly using PhonePe, GPay, or any UPI app.
+                        </p>
+                        <div className="space-y-1 font-sans text-[11px] text-foreground">
+                          <div>Merchant: <span className="font-bold">BHAVIRI GANESH</span></div>
+                          <div className="font-mono text-[9px] bg-muted/60 p-1.5 rounded border border-border/40 text-foreground break-all">
+                            UPI ID: <span className="font-bold">8500293145@ybl</span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  )}
+
+                  {/* Cards Secure Processing Info */}
+                  {paymentMethod === "card" && (
+                    <div className="space-y-3 text-xs leading-relaxed text-muted-foreground">
+                      <div className="flex items-center gap-1.5 text-primary font-bold">
+                        <CreditCard size={14} /> Secure Card Processing
+                      </div>
+                      <p>
+                        We accept all major domestic and international cards including <strong>Visa, Mastercard, RuPay, Maestro,</strong> and <strong>American Express</strong>.
+                      </p>
+                      <div className="bg-muted/40 p-3 rounded-lg border border-border/40 text-[11px] space-y-1 text-foreground">
+                        <div className="flex items-center gap-1 text-emerald-700 font-semibold">
+                          🛡️ PCI-DSS Compliant Secure Gateway
+                        </div>
+                        <p className="text-muted-foreground">
+                          Your card details are fully encrypted with 256-bit SSL and are processed directly through Razorpay. We never store your card numbers or CVV.
+                        </p>
+                      </div>
+                      <p className="text-[10px]">
+                        * If the payment screen does not appear after clicking "Pay with Razorpay", please check if your browser has blocked popups for this site.
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Net Banking Direct Bank Transfer Info */}
+                  {paymentMethod === "netbanking" && (
+                    <div className="space-y-3 text-xs leading-relaxed">
+                      <div className="flex items-center gap-1.5 text-primary font-bold">
+                        <Landmark size={14} /> Direct Bank Transfer (NEFT/IMPS)
+                      </div>
+                      <p className="text-muted-foreground">
+                        If online bank login fails, you can transfer the billing total directly to our official bank account:
+                      </p>
+                      <div className="bg-muted/65 p-3.5 rounded-lg border border-border/40 space-y-1.5 text-[11px] font-sans text-foreground">
+                        <div className="grid grid-cols-3 gap-y-1">
+                          <span className="text-muted-foreground">Bank Name:</span>
+                          <span className="col-span-2 font-semibold">State Bank of India (SBI)</span>
+                          
+                          <span className="text-muted-foreground">Account Name:</span>
+                          <span className="col-span-2 font-bold text-primary">BHAVIRI GANESH</span>
+                          
+                          <span className="text-muted-foreground">Account No:</span>
+                          <span className="col-span-2 font-mono font-bold">38472910482</span>
+                          
+                          <span className="text-muted-foreground">IFSC Code:</span>
+                          <span className="col-span-2 font-mono font-bold">SBIN0001234</span>
+                          
+                          <span className="text-muted-foreground">Branch:</span>
+                          <span className="col-span-2">Visakhapatnam Main</span>
+                        </div>
+                      </div>
+                      <p className="text-[10px] text-muted-foreground">
+                        Please proceed to upload the bank transfer receipt/screenshot below after executing the transfer to verify your order.
+                      </p>
+                    </div>
+                  )}
 
                   {/* Screenshot upload section */}
                   <div className="space-y-2 pt-2 border-t border-border/40">
