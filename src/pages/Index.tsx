@@ -44,7 +44,11 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header Navigation with Global Search Bar */}
-      <Navigation searchQuery={searchQuery} setSearchQuery={setSearchQuery} />
+      <Navigation
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        onProductClick={handleProductClick}
+      />
 
       {/* Hero Banner */}
       <HeroBanner />
