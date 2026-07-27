@@ -1,4 +1,4 @@
-import { Phone, Instagram, MessageCircle } from "lucide-react";
+import { Phone, Instagram, MessageCircle, MapPin } from "lucide-react";
 import { useState } from "react";
 import ownerPhoto from "@/assets/owner.jpg";
 
@@ -120,6 +120,26 @@ const ContactSection = () => {
                 </p>
                 <p className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
                   Order on WhatsApp
+                </p>
+              </div>
+            </a>
+
+            {/* Location */}
+            <a
+              href="https://www.google.com/maps/place/Jai+Bhavani+Sri+Rajarajeshwari+Enterprises/@18.2011777,83.6883628,3a,75y,337.42h,91.94t/data=!3m7!1e1!3m5!1ssP-h1aK_7z7N6zCzI_4fsA!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-1.9410731584112284%26panoid%3DsP-h1aK_7z7N6zCzI_4fsA%26yaw%3D337.41781607954556!7i13312!8i6656!4m7!3m6!1s0x3a3c0ec623f69d79:0x6cb4aacaee1ab7c5!8m2!3d18.2012273!4d83.6884523!10e5!16s%2Fg%2F11wg896qn4?entry=ttu&g_ep=EgoyMDI2MDcwOC4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 group"
+            >
+              <div className="w-12 h-12 rounded-full bg-[hsl(5,81%,56%)] flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
+                <MapPin className="w-5 h-5 text-accent-foreground" />
+              </div>
+              <div>
+                <p className="font-body text-sm text-muted-foreground">
+                  Location
+                </p>
+                <p className="font-display text-base font-semibold text-foreground group-hover:text-primary transition-colors duration-300 leading-snug">
+                  Opp to SK Bazar, Ramatheertham Road, Ranasthalam, Srikakulam
                 </p>
               </div>
             </a>
