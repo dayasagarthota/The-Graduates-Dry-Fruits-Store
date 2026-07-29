@@ -211,9 +211,23 @@ const QRCodeFooter = () => {
         </div>
 
         <div className="border-t border-primary-foreground/10 mt-12 pt-8 flex justify-center">
-          <div className="gradient-gold text-[#1e1a15] px-8 py-3 rounded-full font-display text-lg md:text-xl font-bold tracking-wide shadow-xl hover:scale-105 transition-all duration-300">
-            This Website Was Developed by Mr. Marshall
-          </div>
+          <a
+            href="https://www.instagram.com/mr_marshalll__?igsh=MWF3MjdjamFpbjZsZw=="
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col sm:flex-row items-center gap-3 bg-gradient-to-r from-amber-500/20 via-amber-400/30 to-amber-500/20 hover:from-amber-500/30 hover:to-amber-500/30 text-amber-200 border border-amber-400/40 px-6 py-3 rounded-full font-display text-base md:text-lg font-bold tracking-wide shadow-2xl backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-amber-400 hover:shadow-amber-500/20"
+          >
+            <span className="text-primary-foreground font-semibold flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
+              Developer : <span className="text-amber-400 font-extrabold font-display">Mr.Marshall</span>
+            </span>
+
+            {/* Instagram Developer Pill */}
+            <div className="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] text-white text-xs font-sans font-bold px-3 py-1 rounded-full shadow-md group-hover:scale-105 transition-transform duration-300">
+              <Instagram size={14} className="fill-white/20 stroke-[2.5]" />
+              <span>@mr_marshalll__</span>
+            </div>
+          </a>
         </div>
       </div>
     </footer>

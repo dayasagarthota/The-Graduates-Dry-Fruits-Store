@@ -6,6 +6,7 @@ import DryFruitsSection from "@/components/DryFruitsSection";
 import ShakesSection from "@/components/ShakesSection";
 import PicklesSection from "@/components/PicklesSection";
 import SnacksSection from "@/components/SnacksSection";
+import { StoreReviewsSection } from "@/components/StoreReviewsSection";
 import ContactSection from "@/components/ContactSection";
 import QRCodeFooter from "@/components/QRCodeFooter";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -77,6 +78,9 @@ const Index = () => {
 
           {/* Snacks Section */}
           <SnacksSection onProductClick={handleProductClick} />
+
+          {/* Store Customer Reviews & Stat Highlights (2500+ Happy Customers & Since 1 Year) */}
+          <StoreReviewsSection />
         </>
       )}
 
@@ -100,3 +104,4 @@ const Index = () => {
 };
 
 export default Index;
+

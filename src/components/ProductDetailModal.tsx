@@ -8,6 +8,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { useCart, parsePrice } from "@/hooks/useCart";
 import { Minus, Plus, ShoppingBag, ShieldCheck, Heart, Sparkles } from "lucide-react";
+import { StarRating } from "./StarRating";
+import { ProductReviews } from "./ProductReviews";
+import { getReviews, computeRatingSummary } from "@/lib/reviewsData";
 
 interface Product {
   name: string;
@@ -35,11 +38,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const [quantity, setQuantity] = useState(1);
   const [selectedSize, setSelectedSize] = useState("");
   const [sizeOptions, setSizeOptions] = useState<SizeOption[]>([]);
+  const [ratingInfo, setRatingInfo] = useState<{ average: number; totalCount: number }>({
+    average: 5.0,
+    totalCount: 0,
+  });
 
   useEffect(() => {
     if (product) {
       setQuantity(1);
       
+      const initialReviews = getReviews(product.name);
+      const summary = computeRatingSummary(initialReviews);
+      setRatingInfo({ average: summary.average, totalCount: summary.totalCount });
+
       const priceStr = product.price || "";
       let options: SizeOption[] = [];
 
@@ -101,7 +112,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   };
 
   const handleAddToCart = () => {
-    // We format the price correctly for the added variant
     const formattedPrice = `₹${unitPrice}`;
     addToCart({ ...product, price: formattedPrice }, selectedSize, quantity);
     onClose();
@@ -109,113 +119,133 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[95vw] sm:max-w-[550px] p-0 overflow-y-auto max-h-[90vh] md:max-h-[85vh] rounded-2xl border border-border bg-card shadow-2xl">
-        <div className="grid grid-cols-1 md:grid-cols-2">
-          {/* Image Area */}
-          <div className="relative h-64 md:h-full min-h-[260px] bg-muted">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute top-3 left-3">
-              <span className="badge-gold flex items-center gap-1 shadow-md">
-                <Sparkles size={12} /> Premium
-              </span>
-            </div>
-          </div>
-
-          {/* Details Area */}
-          <div className="p-6 flex flex-col justify-between">
-            <div>
-              <DialogHeader className="p-0">
-                <DialogTitle className="font-display text-2xl font-bold text-foreground">
-                  {product.name}
-                </DialogTitle>
-                <div className="mt-2 text-xl font-bold text-gradient-gold">
-                  ₹{unitPrice} <span className="text-xs text-muted-foreground font-normal">/ {selectedSize}</span>
-                </div>
-              </DialogHeader>
-
-              {/* Description */}
-              <p className="mt-4 font-body text-xs leading-relaxed text-muted-foreground">
-                {getProductDescription(product.name)}
-              </p>
-
-              {/* Benefits */}
-              <div className="mt-4 space-y-2 border-t border-b border-border/50 py-3">
-                <div className="flex items-center gap-2 text-[11px] text-foreground/80 font-medium">
-                  <ShieldCheck size={14} className="text-primary" />
-                  100% Quality & Hygiene Guaranteed
-                </div>
-                <div className="flex items-center gap-2 text-[11px] text-foreground/80 font-medium">
-                  <Heart size={14} className="text-red-500" />
-                  Preservative Free & Nutrient Rich
-                </div>
+      <DialogContent className="w-[95vw] sm:max-w-[700px] md:max-w-[800px] p-0 overflow-y-auto max-h-[90vh] md:max-h-[85vh] rounded-2xl border border-border bg-card shadow-2xl">
+        <div className="p-4 md:p-6 space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* Image Area */}
+            <div className="relative h-64 md:h-full min-h-[260px] bg-muted rounded-xl overflow-hidden">
+              <img
+                src={product.image}
+                alt={product.name}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute top-3 left-3">
+                <span className="badge-gold flex items-center gap-1 shadow-md">
+                  <Sparkles size={12} /> Premium
+                </span>
               </div>
+            </div>
 
-              {/* Size Selectors */}
-              {sizeOptions.length > 0 && (
-                <div className="mt-4">
-                  <span className="text-xs font-semibold text-foreground/80 block mb-2">Select Variant</span>
-                  <div className="flex flex-wrap gap-2">
-                    {sizeOptions.map((opt) => (
-                      <button
-                        key={opt.label}
-                        onClick={() => setSelectedSize(opt.label)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200 ${
-                          selectedSize === opt.label
-                            ? "bg-primary border-primary text-primary-foreground shadow-sm"
-                            : "border-border bg-background text-foreground/75 hover:bg-muted"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
+            {/* Details Area */}
+            <div className="flex flex-col justify-between">
+              <div>
+                <DialogHeader className="p-0">
+                  <DialogTitle className="font-display text-2xl font-bold text-foreground">
+                    {product.name}
+                  </DialogTitle>
+                  
+                  {/* Rating Badge near Title / Price */}
+                  <div className="mt-2 flex items-center gap-2">
+                    <StarRating
+                      rating={ratingInfo.average}
+                      showScore={true}
+                      totalReviews={ratingInfo.totalCount}
+                      size="sm"
+                    />
+                  </div>
+
+                  <div className="mt-3 text-xl font-bold text-gradient-gold">
+                    ₹{unitPrice} <span className="text-xs text-muted-foreground font-normal">/ {selectedSize}</span>
+                  </div>
+                </DialogHeader>
+
+                {/* Description */}
+                <p className="mt-3 font-body text-xs leading-relaxed text-muted-foreground">
+                  {getProductDescription(product.name)}
+                </p>
+
+                {/* Benefits */}
+                <div className="mt-4 space-y-2 border-t border-b border-border/50 py-3">
+                  <div className="flex items-center gap-2 text-[11px] text-foreground/80 font-medium">
+                    <ShieldCheck size={14} className="text-primary" />
+                    100% Quality & Hygiene Guaranteed
+                  </div>
+                  <div className="flex items-center gap-2 text-[11px] text-foreground/80 font-medium">
+                    <Heart size={14} className="text-red-500" />
+                    Preservative Free & Nutrient Rich
                   </div>
                 </div>
-              )}
 
-              {/* Quantity Selector */}
-              <div className="mt-4 flex items-center justify-between">
-                <span className="text-xs font-semibold text-foreground/80">Quantity</span>
-                <div className="flex items-center gap-1.5 border border-border/80 rounded-lg p-1 bg-muted/50">
-                  <button
-                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    className="p-1 rounded-md hover:bg-muted text-foreground/80 hover:text-foreground transition-colors"
-                  >
-                    <Minus size={14} />
-                  </button>
-                  <span className="w-8 text-center text-xs font-bold text-foreground">
-                    {quantity}
-                  </span>
-                  <button
-                    onClick={() => setQuantity((q) => q + 1)}
-                    className="p-1 rounded-md hover:bg-muted text-foreground/80 hover:text-foreground transition-colors"
-                  >
-                    <Plus size={14} />
-                  </button>
+                {/* Size Selectors */}
+                {sizeOptions.length > 0 && (
+                  <div className="mt-4">
+                    <span className="text-xs font-semibold text-foreground/80 block mb-2">Select Variant</span>
+                    <div className="flex flex-wrap gap-2">
+                      {sizeOptions.map((opt) => (
+                        <button
+                          key={opt.label}
+                          onClick={() => setSelectedSize(opt.label)}
+                          className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all duration-200 ${
+                            selectedSize === opt.label
+                              ? "bg-primary border-primary text-primary-foreground shadow-sm"
+                              : "border-border bg-background text-foreground/75 hover:bg-muted"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Quantity Selector */}
+                <div className="mt-4 flex items-center justify-between">
+                  <span className="text-xs font-semibold text-foreground/80">Quantity</span>
+                  <div className="flex items-center gap-1.5 border border-border/80 rounded-lg p-1 bg-muted/50">
+                    <button
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      className="p-1 rounded-md hover:bg-muted text-foreground/80 hover:text-foreground transition-colors"
+                    >
+                      <Minus size={14} />
+                    </button>
+                    <span className="w-8 text-center text-xs font-bold text-foreground">
+                      {quantity}
+                    </span>
+                    <button
+                      onClick={() => setQuantity((q) => q + 1)}
+                      className="p-1 rounded-md hover:bg-muted text-foreground/80 hover:text-foreground transition-colors"
+                    >
+                      <Plus size={14} />
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Action buttons */}
-            <div className="mt-6 pt-4 border-t border-border/50 flex flex-col gap-2">
-              <div className="flex justify-between items-center text-xs font-semibold text-foreground/80 mb-2">
-                <span>Subtotal:</span>
-                <span className="text-gradient-gold text-sm font-bold">₹{totalPrice}</span>
+              {/* Action buttons */}
+              <div className="mt-6 pt-4 border-t border-border/50 flex flex-col gap-2">
+                <div className="flex justify-between items-center text-xs font-semibold text-foreground/80 mb-1">
+                  <span>Subtotal:</span>
+                  <span className="text-gradient-gold text-sm font-bold">₹{totalPrice}</span>
+                </div>
+                <Button
+                  onClick={handleAddToCart}
+                  className="w-full bg-primary hover:bg-primary/95 text-primary-foreground font-semibold py-2.5 rounded-xl shadow-md flex items-center justify-center gap-2 text-xs"
+                >
+                  <ShoppingBag size={15} />
+                  Add To Cart
+                </Button>
               </div>
-              <Button
-                onClick={handleAddToCart}
-                className="w-full bg-primary hover:bg-primary/95 text-primary-foreground font-semibold py-2.5 rounded-xl shadow-md flex items-center justify-center gap-2 text-xs"
-              >
-                <ShoppingBag size={15} />
-                Add To Cart
-              </Button>
             </div>
           </div>
+
+          {/* Customer Reviews & Rating Breakdown Section */}
+          <ProductReviews
+            productName={product.name}
+            onRatingUpdate={(avg, total) => setRatingInfo({ average: avg, totalCount: total })}
+          />
         </div>
       </DialogContent>
     </Dialog>
   );
 };
+
